@@ -29,6 +29,7 @@ How to use, for subsequent assignments:
 | Week 7  | `src/assignments/week-07` | Recreation of Ferdio's sorted stream graph (#42)           |
 | Week 8  | `src/assignments/week-08` | Project V2: the handoff map, with its assumptions exposed  |
 | Week 10 | `src/assignments/week-10` | The Week 8 map with brushing: sum any area of zones        |
+| Week 11 | `src/assignments/week-11` | The Handoff: the prototypes polished into a scroll story   |
 
 Week 2 reads `public/data/online-food-orders/online-food-orders.csv` at runtime and reports
 row/column counts, per-attribute type and distribution, and data-quality notes. The dataset is
@@ -166,3 +167,14 @@ in. Because every catchment counts each rider exactly once, summing a whole neig
 cancels that choice. At 1.31 people per car trip, the catchment flips 10 of Midtown's 14 zones
 between "hands over" and "never" when read alone, but moves the summed area by only 39 minutes.
 Details are in [`src/assignments/week-10/README.md`](src/assignments/week-10/README.md).
+
+## Week 11 — The Handoff, as a story
+
+`src/assignments/week-11` turns the Week 6, 8 and 10 prototypes into a single scroll-driven piece
+meant to be read rather than operated. It starts with one neighbourhood's day, then moves to the
+whole city at 08:00. Next is the night, where the scroll position runs the map's clock from 18:00
+to 03:00. Then come the handoff map and the Midtown caveat, where the map zooms in. It ends with a
+free-explore hour slider. Every number in the text is computed from the data when the page loads,
+and the layout works on a phone. Polishing also turned up a new catchment artifact: walk circles
+make three parks look like the subway's last strongholds at 3am. Details are in
+[`src/assignments/week-11/README.md`](src/assignments/week-11/README.md).

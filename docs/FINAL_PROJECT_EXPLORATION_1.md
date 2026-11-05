@@ -455,3 +455,40 @@ six settings. §1's guess that Bushwick and Midtown differ holds too: Manhattan'
    distinguishes the 111"; that population has itself moved by 30 zones. Clustering should use
    what holds across the settings, such as the shape of the subway's share curve, rather than one
    setting's crossover minute.
+
+---
+
+## 10. V3 — the story
+
+**Where it is:** [`src/assignments/week-11`](../src/assignments/week-11), running as Week 11 in the
+deployed site (`?example=11`). Week 10's brushing is in
+[`src/assignments/week-10`](../src/assignments/week-10).
+
+§4 asked for three things: the cycle as the primary form, one claim per chart, and the limits
+stated on the piece itself. The prototypes were tools, each opening on a control panel. V3 is the
+first version that makes an argument in order: one neighbourhood's day, the city in the morning,
+the night run by the reader's scroll, the handoff map, the Midtown caveat, and then the map handed
+over to the reader. The scroll-driven night is the closest the project has come to §4's "a 24-hour
+cycle you watch rather than read". Unlike an autoplaying animation, the reader can stop it and
+run it backwards. That partly answers §7's objection that two moments in an animation can't be
+compared.
+
+### What polishing found
+
+- **Parks are a catchment artifact.** Walk circles credit Central Park, Prospect Park and
+  Flushing Meadows–Corona Park with riders from the stations on their edges, so at 03:00 they read
+  as the subway's last strongholds. The story leaves them out. The fix is to apportion walk
+  circles by where people are, not by area.
+- **The end of the night is two populations.** At 02:30, 24 zones the cars carried at midnight are
+  already the subway's again, and 15 never handed over at all. They look the same on a map coloured
+  by the current moment, and only the handoff-hour map tells them apart.
+- **Prose has to be generated, not written.** Every number in the story is a template over the
+  data. Two drafted sentences explained _why_ things happen (the outer boroughs going first, the
+  pre-dawn return). The data doesn't support that, and both were cut.
+
+### What is next
+
+1. Fix the catchment properly: walk along streets, weighted by population, with parkland excluded.
+2. Bring in the bus and Citi Bike. The story form makes this easier than the single chart did:
+   each mode can have its own step instead of competing for a palette slot.
+3. Weekends, as a second story, or as a toggle on the night step.

@@ -8,6 +8,7 @@ import { RhythmHandoffPlot } from './week-06/RhythmHandoffPlot';
 import { SortedStreamPlot } from './week-07/SortedStreamPlot';
 import { HandoffMapPlot } from './week-08/HandoffMapPlot';
 import { HandoffBrushPlot } from './week-10/HandoffBrushPlot';
+import { HandoffStory } from './week-11/HandoffStory';
 
 export interface Assignment {
   id: string;
@@ -61,8 +62,13 @@ export const assignments: Assignment[] = [
     name: 'Week 10',
     component: HandoffBrushPlot,
   },
+  {
+    id: '11',
+    name: 'Week 11',
+    component: HandoffStory,
+  },
 ];
 
 export const assignmentsMap = new Map(assignments.map((ex) => [ex.id, ex]));
 
-export const defaultAssignment = '10';
+export const defaultAssignment = '11';
