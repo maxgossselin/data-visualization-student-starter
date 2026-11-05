@@ -17,6 +17,11 @@ const SHARE_TICKS = [0, 0.25, 0.5, 0.75, 1];
 // than this cannot hold one legibly, and is left to the legend.
 const MIN_LABEL_SHARE = 0.08;
 
+// Crossover times are 11px labels about 32px wide, set beside their marker; two
+// closer than this would overlap.
+const LABEL_COLLISION_PX = 76;
+const LABEL_LINE = 13;
+
 export interface HandoffChartProps {
   hours: HourCounts[];
   crossovers: Crossover[];
@@ -68,6 +73,22 @@ export function HandoffChart({
     return shape(points.filter((point) => point.entry.total > 0)) ?? '';
   }, [points, xScale, yScale]);
 
+  // A handoff and a handback can land within minutes of each other when a zone's
+  // subway share hovers at a half - and their labels face each other, so they would
+  // print on top of one another. A label that would collide with the one before it is
+  // lifted a line instead.
+  const labelRows = useMemo(() => {
+    const rows: number[] = [];
+    crossovers.forEach((crossover, index) => {
+      const previous = crossovers[index - 1];
+      const close =
+        previous !== undefined &&
+        xScale(crossover.offset) - xScale(previous.offset) < LABEL_COLLISION_PX;
+      rows.push(close ? rows[index - 1] + 1 : 0);
+    });
+    return rows;
+  }, [crossovers, xScale]);
+
   const hovered = hoveredOffset === null ? null : points[Math.round(hoveredOffset)];
 
   const lastPoint = points[points.length - 1];
@@ -117,7 +138,7 @@ export function HandoffChart({
          * project document's note about annotating on the mark, and the only way the
          * reader gets a number instead of an impression.
          */}
-        {crossovers.map((crossover) => (
+        {crossovers.map((crossover, index) => (
           <g key={`${crossover.to}-${crossover.offset}`}>
             <line
               x1={xScale(crossover.offset)}
@@ -137,7 +158,7 @@ export function HandoffChart({
             />
             <text
               x={xScale(crossover.offset) + (crossover.to === 'cars' ? 7 : -7)}
-              y={yScale(0.5) - 8}
+              y={yScale(0.5) - 8 - LABEL_LINE * labelRows[index]}
               textAnchor={crossover.to === 'cars' ? 'start' : 'end'}
               fontSize={11}
               fontWeight={600}

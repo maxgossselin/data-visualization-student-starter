@@ -18,16 +18,17 @@ How to use, for subsequent assignments:
 
 ## Assignments in this repo
 
-| Week   | Entry                     | Notes                                                      |
-| ------ | ------------------------- | ---------------------------------------------------------- |
-| Week 1 | `src/assignments/week-01` | Six points redrawn as a constellation                      |
-| Week 2 | `src/assignments/week-02` | Loads and summarises a real dataset in the browser         |
-| Week 3 | `src/assignments/week-03` | Bubble scatter of age against family size                  |
-| Week 4 | `src/assignments/week-04` | The Week 3 chart rebuilt for legibility, with d3-axis axes |
-| Week 5 | `src/assignments/week-05` | The Week 4 chart with an interactive colour legend         |
-| Week 6 | `src/assignments/week-06` | Project V1: when the subway hands New York to the cars     |
-| Week 7 | `src/assignments/week-07` | Recreation of Ferdio's sorted stream graph (#42)           |
-| Week 8 | `src/assignments/week-08` | Project V2: the handoff map, with its assumptions exposed  |
+| Week    | Entry                     | Notes                                                      |
+| ------- | ------------------------- | ---------------------------------------------------------- |
+| Week 1  | `src/assignments/week-01` | Six points redrawn as a constellation                      |
+| Week 2  | `src/assignments/week-02` | Loads and summarises a real dataset in the browser         |
+| Week 3  | `src/assignments/week-03` | Bubble scatter of age against family size                  |
+| Week 4  | `src/assignments/week-04` | The Week 3 chart rebuilt for legibility, with d3-axis axes |
+| Week 5  | `src/assignments/week-05` | The Week 4 chart with an interactive colour legend         |
+| Week 6  | `src/assignments/week-06` | Project V1: when the subway hands New York to the cars     |
+| Week 7  | `src/assignments/week-07` | Recreation of Ferdio's sorted stream graph (#42)           |
+| Week 8  | `src/assignments/week-08` | Project V2: the handoff map, with its assumptions exposed  |
+| Week 10 | `src/assignments/week-10` | The Week 8 map with brushing: sum any area of zones        |
 
 Week 2 reads `public/data/online-food-orders/online-food-orders.csv` at runtime and reports
 row/column counts, per-attribute type and distribution, and data-quality notes. The dataset is
@@ -154,3 +155,14 @@ parts of the map hold under every setting. The catchment fix moves Midtown Cente
 18:55 to 00:39, and cuts Week 6's 38 "subway all day" zones to 18. Details, findings and sources
 are in [`src/assignments/week-08/README.md`](src/assignments/week-08/README.md), and the project
 document's [§9](docs/FINAL_PROJECT_EXPLORATION_1.md#9-v2--the-map-and-the-two-assumptions).
+
+## Week 10 — brushing the handoff map
+
+`src/assignments/week-10` copies the Week 8 map and adds a rectangular brush, following the course's
+`018-brush-scatter-to-bars` example. Dragging over the map sums every zone whose centre is inside the
+rectangle into one day, which the linked chart then reads. This answers the problem Week 8 left open:
+Midtown can't be read zone by zone, because the zone boundaries decide which zone its stations count
+in. Because every catchment counts each rider exactly once, summing a whole neighbourhood largely
+cancels that choice. At 1.31 people per car trip, the catchment flips 10 of Midtown's 14 zones
+between "hands over" and "never" when read alone, but moves the summed area by only 39 minutes.
+Details are in [`src/assignments/week-10/README.md`](src/assignments/week-10/README.md).
