@@ -9,6 +9,7 @@ import { SortedStreamPlot } from './week-07/SortedStreamPlot';
 import { HandoffMapPlot } from './week-08/HandoffMapPlot';
 import { HandoffBrushPlot } from './week-10/HandoffBrushPlot';
 import { HandoffStory } from './week-11/HandoffStory';
+import { IncomeStripPlot } from './vizhub/IncomeStripPlot';
 
 export interface Assignment {
   id: string;
@@ -66,6 +67,11 @@ export const assignments: Assignment[] = [
     id: '11',
     name: 'Week 11',
     component: HandoffStory,
+  },
+  {
+    id: 'vizhub',
+    name: 'VizHub',
+    component: IncomeStripPlot,
   },
 ];
 

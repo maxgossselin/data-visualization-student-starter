@@ -30,6 +30,7 @@ How to use, for subsequent assignments:
 | Week 8  | `src/assignments/week-08` | Project V2: the handoff map, with its assumptions exposed  |
 | Week 10 | `src/assignments/week-10` | The Week 8 map with brushing: sum any area of zones        |
 | Week 11 | `src/assignments/week-11` | The Handoff: the prototypes polished into a scroll story   |
+| VizHub  | `src/assignments/vizhub`  | Port of a VizHub strip plot: age by monthly income band    |
 
 Week 2 reads `public/data/online-food-orders/online-food-orders.csv` at runtime and reports
 row/column counts, per-attribute type and distribution, and data-quality notes. The dataset is
@@ -178,3 +179,12 @@ free-explore hour slider. Every number in the text is computed from the data whe
 and the layout works on a phone. Polishing also turned up a new catchment artifact: walk circles
 make three parks look like the subway's last strongholds at 3am. Details are in
 [`src/assignments/week-11/README.md`](src/assignments/week-11/README.md).
+
+## VizHub — age by monthly income band
+
+`src/assignments/vizhub` ports the VizHub viz
+[Data Analysis — Project Datasets](https://vizhub.com/mgosselin2022/guh2ubtohxl6) into this
+repo. It's a strip plot of the online food delivery survey, with one dot per respondent: age along
+the x-axis, monthly income band down the y-axis. The port also fixes a label mismatch that made
+the VizHub version drop the two middle income bands (n = 274), so all 388 respondents are now
+drawn. Details are in [`src/assignments/vizhub/README.md`](src/assignments/vizhub/README.md).

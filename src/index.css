@@ -33,3 +33,26 @@
 .color-legend .chip-hit:focus-visible {
   stroke: #0b0b0b;
 }
+
+/*
+ * VizHub port: the strip plot's band hover, carried over from the VizHub version's
+ * styles.css and scoped to its container. Pointing anywhere along an income band
+ * darkens and outlines that band's dots and bolds its label.
+ */
+.vizhub-strip {
+  color: #1f2933;
+}
+
+.vizhub-strip .strip-band {
+  cursor: crosshair;
+}
+
+.vizhub-strip .strip-band:hover .strip-dot {
+  opacity: 0.95;
+  stroke: #1f2933;
+  stroke-width: 0.6;
+}
+
+.vizhub-strip .strip-band:hover .strip-band-label {
+  font-weight: 700;
+}
