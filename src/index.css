@@ -56,3 +56,14 @@
 .vizhub-strip .strip-band:hover .strip-band-label {
   font-weight: 700;
 }
+
+/*
+ * Week 12: histogram bins are keyboard buttons (Enter filters to that half hour), so
+ * they need a focus ring. A CSS rule rather than an attribute, for the same reason as
+ * Week 5's legend: D3 re-renders the bars, and would wipe an attribute set on focus.
+ */
+.handoff-histogram rect.bin:focus-visible {
+  outline: none;
+  stroke: #0b0b0b;
+  stroke-width: 2px;
+}

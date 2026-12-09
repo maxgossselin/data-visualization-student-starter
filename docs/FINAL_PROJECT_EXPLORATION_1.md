@@ -492,3 +492,36 @@ compared.
 2. Bring in the bus and Citi Bike. The story form makes this easier than the single chart did:
    each mode can have its own step instead of competing for a palette slot.
 3. Weekends, as a second story, or as a toggle on the night step.
+
+---
+
+## 11. V4 — the weekend
+
+**Where it is:** [`src/assignments/week-12`](../src/assignments/week-12), running as Week 12 in
+the deployed site (`?example=12`).
+
+§10 left weekends as the next question. V4 answers it with a crossfilter: two handoff-time
+histograms (weekday and weekend), the map, and a records table. Each view is filtered by the
+others.
+
+### What it settled
+
+**The weekend moves the handoff earlier, almost everywhere.** Of the 133 zones that hand over on
+both kinds of day, 113 do so earlier at weekends, 5 later and 15 within a quarter hour. The median
+shift is 48 minutes earlier. §1 guessed Saturday would differ from Tuesday, and V1 saw more zones
+handing over at weekends. V4 gives the size and direction of the shift, zone by zone.
+
+**The shift has a geography.** The Bronx moves most (about 1.2 hours earlier) and Manhattan least
+(about 0.6 hours). The borough order is the same on both kinds of day: the Bronx first, then Brooklyn, Queens and Manhattan (weekend medians 21:00, 22:01, 22:53 and 00:10).
+
+**"Last handoff of the day" has a failure mode.** A few zones lose the subway at dawn on weekends
+and never regain it, so their weekend handoff is a morning time and their shift is many hours. The
+definition is doing what it says, but a definition based on the night window (the last handoff
+between, say, 16:00 and 04:00) may suit the question better. That's worth deciding before the
+final version.
+
+### What is next
+
+1. The population-weighted catchment (still §10's first item).
+2. A night-window handoff definition, compared against the current one.
+3. Bus and Citi Bike.

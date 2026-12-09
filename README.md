@@ -30,6 +30,7 @@ How to use, for subsequent assignments:
 | Week 8  | `src/assignments/week-08` | Project V2: the handoff map, with its assumptions exposed  |
 | Week 10 | `src/assignments/week-10` | The Week 8 map with brushing: sum any area of zones        |
 | Week 11 | `src/assignments/week-11` | The Handoff: the prototypes polished into a scroll story   |
+| Week 12 | `src/assignments/week-12` | Weekday vs weekend handoffs, crossfiltered                 |
 | VizHub  | `src/assignments/vizhub`  | Port of a VizHub strip plot: age by monthly income band    |
 
 Week 2 reads `public/data/online-food-orders/online-food-orders.csv` at runtime and reports
@@ -188,3 +189,14 @@ repo. It's a strip plot of the online food delivery survey, with one dot per res
 the x-axis, monthly income band down the y-axis. The port also fixes a label mismatch that made
 the VizHub version drop the two middle income bands (n = 274), so all 388 respondents are now
 drawn. Details are in [`src/assignments/vizhub/README.md`](src/assignments/vizhub/README.md).
+
+## Week 12 — weekday vs weekend, crossfiltered
+
+`src/assignments/week-12` answers the project's next open question: what does the weekend do
+to the handoff? It links three views. Two histograms show when zones hand over on weekdays and
+at weekends, each brushable to a time window. The map is brushable to an area and can be
+coloured by the weekend shift. A sortable table lists the zones that pass every filter. Each
+view is filtered by the others but not by itself, following the course's crossfiltering
+examples. The finding: at weekends the cars take New York earlier. 113 of 133 zones hand over
+sooner, by a median of 48 minutes, and the Bronx shifts most. Details are in
+[`src/assignments/week-12/README.md`](src/assignments/week-12/README.md).

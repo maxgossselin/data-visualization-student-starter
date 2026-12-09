@@ -9,6 +9,7 @@ import { SortedStreamPlot } from './week-07/SortedStreamPlot';
 import { HandoffMapPlot } from './week-08/HandoffMapPlot';
 import { HandoffBrushPlot } from './week-10/HandoffBrushPlot';
 import { HandoffStory } from './week-11/HandoffStory';
+import { HandoffCrossfilter } from './week-12/HandoffCrossfilter';
 import { IncomeStripPlot } from './vizhub/IncomeStripPlot';
 
 export interface Assignment {
@@ -69,6 +70,11 @@ export const assignments: Assignment[] = [
     component: HandoffStory,
   },
   {
+    id: '12',
+    name: 'Week 12',
+    component: HandoffCrossfilter,
+  },
+  {
     id: 'vizhub',
     name: 'VizHub',
     component: IncomeStripPlot,
@@ -77,4 +83,4 @@ export const assignments: Assignment[] = [
 
 export const assignmentsMap = new Map(assignments.map((ex) => [ex.id, ex]));
 
-export const defaultAssignment = '11';
+export const defaultAssignment = '12';
