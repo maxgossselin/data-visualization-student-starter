@@ -1,202 +1,296 @@
-# data-visualization-student-starter
+# The Handoff
 
-Starter repository for student assignments for the data visualization course [Constructing Visualizations](https://github.com/curran/constructing-visualizations).
+**When New York's subway hands the city to taxis and Ubers, one neighbourhood at a time.**
 
-How to use, for the first assignment:
+![New York at midnight. Each taxi zone is coloured by who carries more people: blue for the subway, orange for taxis and for-hire cars. Most of the Bronx, Brooklyn and Queens are orange; the Manhattan core is still blue.](docs/images/the-handoff-primary.jpg)
 
-- Fork this repository
-- Modify the content of `src/assignments/week-01` as the first assignment
-- Deploy your project using GitHub Pages (you may need to change `base` in `vite.config.ts`, depending on your repository name)
-- Submit the link to your repo and hosted site
+_At midnight on a typical weekday, cars carry 111 of New York's 170 busy taxi zones. Of the 59
+the subway still holds, 39 are in Manhattan._
 
-How to use, for subsequent assignments:
+|                         |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Read the story**      | [The Handoff, a scroll-driven data story](https://maxgossselin.github.io/data-visualization-student-starter/?example=11&hideSidebar)                                                                                                                                                                                                                                                                                                         |
+| **Explore the weekend** | [Weekday vs weekend, crossfiltered](https://maxgossselin.github.io/data-visualization-student-starter/?example=12)                                                                                                                                                                                                                                                                                                                           |
+| **Every prototype**     | [Week 6](https://maxgossselin.github.io/data-visualization-student-starter/?example=6) → [8](https://maxgossselin.github.io/data-visualization-student-starter/?example=8) → [10](https://maxgossselin.github.io/data-visualization-student-starter/?example=10) → [11](https://maxgossselin.github.io/data-visualization-student-starter/?example=11) → [12](https://maxgossselin.github.io/data-visualization-student-starter/?example=12) |
+| **Code**                | [github.com/maxgossselin/data-visualization-student-starter](https://github.com/maxgossselin/data-visualization-student-starter)                                                                                                                                                                                                                                                                                                             |
 
-- Add a new directory `src/assignments`, potentially by copying a previous assignment as a starter, or copying files in from `src/examples` in [constructing-visualizations](https://github.com/curran/constructing-visualizations)
-- Update the index at `src/assignments/index.ts` to add the new listing
-- Redeploy to GitHub pages
-- Submit the link to your hosted assignment in GitHub pages
+Max Gosselin · final project for
+[Constructing Visualizations](https://github.com/curran/constructing-visualizations), fall 2026 ·
+draft writeup
 
-## Assignments in this repo
+---
 
-| Week    | Entry                     | Notes                                                      |
-| ------- | ------------------------- | ---------------------------------------------------------- |
-| Week 1  | `src/assignments/week-01` | Six points redrawn as a constellation                      |
-| Week 2  | `src/assignments/week-02` | Loads and summarises a real dataset in the browser         |
-| Week 3  | `src/assignments/week-03` | Bubble scatter of age against family size                  |
-| Week 4  | `src/assignments/week-04` | The Week 3 chart rebuilt for legibility, with d3-axis axes |
-| Week 5  | `src/assignments/week-05` | The Week 4 chart with an interactive colour legend         |
-| Week 6  | `src/assignments/week-06` | Project V1: when the subway hands New York to the cars     |
-| Week 7  | `src/assignments/week-07` | Recreation of Ferdio's sorted stream graph (#42)           |
-| Week 8  | `src/assignments/week-08` | Project V2: the handoff map, with its assumptions exposed  |
-| Week 10 | `src/assignments/week-10` | The Week 8 map with brushing: sum any area of zones        |
-| Week 11 | `src/assignments/week-11` | The Handoff: the prototypes polished into a scroll story   |
-| Week 12 | `src/assignments/week-12` | Weekday vs weekend handoffs, crossfiltered                 |
-| VizHub  | `src/assignments/vizhub`  | Port of a VizHub strip plot: age by monthly income band    |
+## In short
 
-Week 2 reads `public/data/online-food-orders/online-food-orders.csv` at runtime and reports
-row/column counts, per-attribute type and distribution, and data-quality notes. The dataset is
-documented in [`public/data/online-food-orders/README.md`](public/data/online-food-orders/README.md),
-including its source and an attribute-by-attribute type analysis.
+- **Every night, the subway hands New York's neighbourhoods to cars. It doesn't do it all at
+  once: it goes one neighbourhood after another, in an order you can map.** On a typical weekday, 142
+  of 170 busy taxi zones hand over at some point. The Bronx goes first (median 22:05), then
+  Brooklyn (22:40) and Queens (22:56). Manhattan holds out until after midnight (00:35).
+- **At weekends the cars take over earlier.** 113 of the 133 zones that hand over on both kinds of
+  day do it sooner at weekends, by a median of 48 minutes. The Bronx moves most and Manhattan least,
+  and the borough order doesn't change.
+- **The hard part was being honest about the method.** Two hidden assumptions decided most of the
+  answer: which zone a subway rider "belongs" to, and how many people a car trip carries. The
+  project became as much about exposing those assumptions as about the map.
 
-Week 4 revisits the Week 3 chart with legibility as the goal. The title, subtitle, axis
-labels, size key, and source credit all moved inside the SVG, so the chart explains
-itself as an image rather than relying on the surrounding page. The axes are real
-`d3-axis` axes, and the chart is split into `useScales` / `renderAxes` / `renderMarks` /
-`renderSizeLegend` modules following this week's reference example.
+## 1. The question
 
-Two changes came out of peer feedback on Week 3, which asked why only the largest
-circles were labelled. Every circle now carries its own count whenever the label
-geometrically fits inside it - 70 of 70 at full width, instead of 2 - and the mark fill
-moved one step darker on the blue ramp (`#2a78d6` to `#256abf`) so that white numerals
-clear the 4.5:1 WCAG AA contrast floor.
+New York publishes hourly, open data for nearly every way of getting around the city: the subway,
+yellow and green cabs, and the Uber and Lyft fleet. Each one usually gets visualized on its own. The subway gets a ridership-recovery
+chart, the taxis get a pickup heatmap. I wanted to put them on **one 24-hour clock, in one
+geographic unit,** and ask a question you can only ask once they're together:
 
-## Week 5 — a new interaction
+> When one system stops carrying the city, which one picks it up, and when?
 
-Week 5 adds an interactive colour legend to the Week 4 chart. Pointing at a marital
-status previews it and the circles retarget immediately; clicking keeps it, and clicking
-it again returns to everyone. The whole attribute can be read by sweeping along the
-legend without having to click back out of each state.
+My guess was that there's a crossover hour in every neighbourhood when the dominant mode changes
+hands. I expected that hour to be different in Bushwick than in Midtown, and that the difference
+would say something about what each place is _for_.
 
-Three things made it work rather than just move:
+I knew going in that NYC taxi data is probably the most-visualized open dataset there is. Todd
+Schneider's
+[analysis of 1.1 billion trips](https://toddwschneider.com/posts/analyzing-1-1-billion-nyc-taxi-and-uber-trips-with-a-vengeance/)
+is the standard. So the rule I set myself was: no pickup heatmaps. The multi-modal handoff is the
+reason this project exists. The form I had in mind came from Nathan Yau's
+[A Day in the Life of Americans](https://flowingdata.com/2015/12/15/a-day-in-the-life-of-americans/):
+a daily cycle you _watch_ rather than read.
 
-- **The total stays on screen.** Filtering normally destroys what you are comparing
-  against, so each cell keeps a grey outline at its full count and draws the selected
-  group inside it. Share becomes two concentric areas rather than a memory test.
-- **The scales never move.** Positions and circle areas are built from every cell, not
-  from the selection, so nine respondents draw at the size nine respondents draw at in
-  every state of the chart.
-- **The label ink is measured, not chosen.** Each series picks white or near-black by
-  WCAG contrast ratio, so the count inside a circle clears 4.5:1 on whatever fill the
-  legend has just given it.
+My first two sketches were on paper. One is a street grid with stations as circles sized by how
+many people they carry. The other gives the Bronx, Manhattan and Queens a column each, with
+one box per hour up a time axis, marked by which mode (bike, car or subway) carries that
+hour. That second sketch is the borough-by-hour comparison the project ended up making. The full
+exploration, including questions I later dropped (rain, congestion pricing, the post-2020
+commute), is in [`docs/FINAL_PROJECT_EXPLORATION_1.md`](docs/FINAL_PROJECT_EXPLORATION_1.md).
 
-The legend lives inside the SVG, which keeps Week 4's promise that the chart explains
-itself as an image but costs the platform behaviour that HTML buttons get free: the
-chips carry their own `tabindex`, `role`, and `aria-pressed`, and the focus ring is a
-CSS rule rather than an attribute, because a redraw would wipe an attribute in the same
-frame that focus set it.
+<p>
+  <img src="docs/images/rhythm-sketch-1.jpg" alt="Paper sketch: a street grid with stations drawn as circles" width="49%" />
+  <img src="docs/images/rhythm-sketch-2.jpg" alt="Paper sketch: Bronx, Manhattan and Queens columns of boxes up a time axis, each marked bike, car or subway" width="49%" />
+</p>
 
-## Week 6 — project V1: the handoff
+## 2. The data
 
-The first rough version of the final project's core thread: **when does the subway stop
-carrying a neighbourhood, and the taxi and for-hire fleets take over?**
+| Source                                                                               | What it contributes                                      |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| [MTA hourly subway ridership](https://data.ny.gov/d/5wq4-mkjj)                       | Turnstile entries per station complex per hour           |
+| [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) | Yellow-cab, green-cab and Uber/Lyft pickups by taxi zone |
+| [TLC taxi zones](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip)          | The 263 polygons everything is joined onto               |
 
-`src/assignments/week-06` draws one taxi zone's 24-hour composition as a 100% stacked
-area, with the subway against the baseline so the hour its band crosses the half line is
-the handoff itself. The grid below orders the busiest zones that hand over by when they
-do it, and doubles as the picker.
+All of it is for **June 2025**. A DuckDB pipeline,
+[`scripts/build-rhythm-cube.sh`](scripts/build-rhythm-cube.sh), reads the sources directly from
+the web. That's about 25 million trip records and a month of hourly ridership. It joins every
+subway station to the taxi zones spatially and writes a small cube: one row per
+`(zone, weekday or weekend, hour)` with a count for each mode. The browser never loads more than
+about 700 KB, so every interaction is a filter over data already in memory.
 
-### The data
+**The handoff, defined.** For each zone and hour I compute the subway's share of the people
+moving. Because the three shares add up to one, "the subway carries more than all the cars
+together" is the same as "the subway's share is above a half". The **handoff** is the last time
+in the day that share drops to half or below. The day runs from 04:00 to 04:00, so the seam falls
+in the quiet pre-dawn trough and not across the night, which is where the story is. Zones count
+as "busy" if they average at least 2,000 trips on a weekday. Fridays are left out, because a
+Friday is a weekday morning followed by a weekend night.
 
-`scripts/build-rhythm-cube.sh` builds `public/data/nyc-rhythm/` from the live sources:
+## 3. The journey
 
-| Source                                                                               | What it contributes                                     |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| [MTA hourly subway ridership](https://data.ny.gov/d/5wq4-mkjj)                       | Turnstile entries per station complex per hour          |
-| [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) | Yellow, green, and high-volume for-hire pickups by zone |
-| [TLC taxi zone shapefile](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip) | The 263 polygons everything is joined onto              |
+### V1 (Week 6): one neighbourhood's day
 
-It reads about 25 million trip records and a month of hourly ridership and writes
-**365 KB** — 12,624 rows of `(zone, day type, hour)` with a count per mode. The browser
-never sees anything bigger, which is the architecture the project document committed to.
-Subway coordinates are put into zones with a real point-in-polygon join rather than a
-hand-written crosswalk; all 428 complexes land in exactly one zone, and 153 of the 263
-zones contain at least one.
+![Week 6 prototype: a 100% stacked area chart of East Village's day, with subway, taxi and for-hire bands, and small multiples of other zones below](docs/images/project-w06.jpg)
 
-Run it with `scripts/build-rhythm-cube.sh 2025-06` (requires `duckdb`). Raw downloads
-are cached in a gitignored `.cache/`, so a second run only redoes the join.
+The first prototype drew a single zone's 24 hours as a 100% stacked area. The subway sits on the
+baseline, so the point where its band crosses the dashed half line _is_ the handoff, labelled
+on the chart. Below it, small multiples show the busiest zones that hand over, ordered by when
+they do. They also work as the zone picker.
 
-### What the V1 found
+Two choices from this version lasted to the end:
 
-- **The handoff is real, and it sorts neighbourhoods.** Of the 173 zones with at least
-  2,000 trips on a typical weekday, 111 hand over at some point in the night. Residential
-  outer-borough zones go first, mostly between 21:00 and midnight; the Manhattan core
-  holds much later — Times Square until 02:24.
-- **The busiest zones mostly never hand over at all.** 38 zones keep the subway above
-  half in every hour of the day. They are the big interchanges, and they are exactly the
-  zones a volume-ranked list puts first, which is why the grid shows the busiest zones
-  _that hand over_ and reports the rest as a count.
-- **Weekends loosen the subway's grip.** 127 zones hand over instead of 111, and only 16
-  hold all day instead of 38. The morning handback slides later — East Village returns to
-  the subway at 04:59 on a weekday and 05:55 on a weekend.
+- **Stacked bands, not lines.** The subway carries 85–95% of a residential zone's morning, which
+  pins two separate lines to the floor. Stacked, every mode keeps a visible band.
+- **The day starts at 04:00.** If the day starts at midnight, the handoff is split in half.
 
-### What it does not yet say
+V1 confirmed the basic idea: Times Square holds the subway until 02:24, while outer-borough zones
+hand over between 21:00 and midnight. It also turned up two flaws that the rest of the project had
+to deal with:
 
-- **People are being compared with vehicles.** The subway number is turnstile entries;
-  the taxi and for-hire numbers are trips, each carrying one or more riders. The half
-  line is therefore not a headcount, and the handoff times are sound relative to each
-  other but not as absolutes. This is stated on the chart, not in a footnote.
-- **Zone geometry is doing some of the work.** Midtown Center is the single
-  highest-volume taxi zone in the city but holds only one small station complex, because
-  the big ones sit over its borders in the Garment District and Midtown East — so it
-  reads as handing over at 18:55 for reasons that are cartographic rather than
-  behavioural. The project document predicted this failure; the V1 confirms it and shows
-  each zone's complex count so a reader can spot it.
-- **Two modes are missing.** Bus and Citi Bike are deferred, not forgotten: a line or
-  band chart puts every series beside every other one, and the validated palette holds
-  three slots to that standard. A fourth hue would put two confusable colours on the axes
-  the chart exists to read a crossing off.
+1. **People were being compared with vehicles.** Subway counts are people through a turnstile.
+   Taxi counts are trips, and a trip can carry more than one person.
+2. **The zone boundaries were doing the work.** Midtown Center is the busiest taxi zone in the
+   city, but its big stations sit just over its borders, so it seemed to hand over at 18:55. That
+   was a mapping artifact, not anything people did.
 
-## Week 7 — recreating a reference
+### V2 (Week 8): the map, and the two assumptions
 
-`src/assignments/week-07` rebuilds visualization #42, a sorted stream graph, from
-Ferdio's [_1 dataset. 100 visualizations._](https://100.datavizproject.com/) in React and D3.
-That project is closed source, so the rebuild was reverse-engineered from the
-[published image](https://100.datavizproject.com/wp-content/uploads/viz/viz-42.png): its
-colours, scale, gaps, and curve were measured from the pixels, and an overlay at the same
-scale matches the original. A toggle shows the same data without the per-year sort, which
-is the design choice that turns Denmark overtaking Norway into the chart's headline.
-Sources and method are in [`src/assignments/week-07/README.md`](src/assignments/week-07/README.md).
+![Week 8 prototype: a choropleth of handoff hour for every taxi zone, with controls for day type, subway catchment and people per car trip, linked to Midtown Center's day chart](docs/images/project-w08.jpg)
 
-## Week 8 — project V2: the handoff map
+Before drawing a map I had to deal with both flaws, because a choropleth would have shown the
+Midtown artifact as if it were real geography. I turned both into **settings the reader can
+change**:
 
-`src/assignments/week-08` draws the Week 6 handoff for every taxi zone at once, as a choropleth
-linked to the Week 6 chart. Week 6 left two problems unresolved, and both are now settings the
-reader can change: which zone a subway station's riders belong to (a quarter- or half-mile walk
-circle rather than the zone the station sits in), and how many people a car trip carries (opening
-at the measured 1.31 per yellow-cab trip). A "what moved" list and a stability toggle show which
-parts of the map hold under every setting. The catchment fix moves Midtown Center's handoff from
-18:55 to 00:39, and cuts Week 6's 38 "subway all day" zones to 18. Details, findings and sources
-are in [`src/assignments/week-08/README.md`](src/assignments/week-08/README.md), and the project
-document's [§9](docs/FINAL_PROJECT_EXPLORATION_1.md#9-v2--the-map-and-the-two-assumptions).
+- **Catchment.** Each station's riders are spread over a quarter- or half-mile walk circle,
+  in proportion to how much of the circle each zone covers. Every rider is still counted exactly
+  once. Week 6's "the zone the station is in" rule stays as the third option.
+- **Occupancy.** Car trips are converted to people. The default is **1.31**, the measured average
+  number of passengers on a June 2025 yellow-cab trip.
 
-## Week 10 — brushing the handoff map
+This moved Midtown Center's handoff from 18:55 to 00:39. It also showed that the catchment was the
+bigger flaw. Occupancy shifted every handoff about 40 minutes earlier but hardly changed their
+order (rank correlation 0.97). The catchment reordered them substantially (0.62).
 
-`src/assignments/week-10` copies the Week 8 map and adds a rectangular brush, following the course's
-`018-brush-scatter-to-bars` example. Dragging over the map sums every zone whose centre is inside the
-rectangle into one day, which the linked chart then reads. This answers the problem Week 8 left open:
-Midtown can't be read zone by zone, because the zone boundaries decide which zone its stations count
-in. Because every catchment counts each rider exactly once, summing a whole neighbourhood largely
-cancels that choice. At 1.31 people per car trip, the catchment flips 10 of Midtown's 14 zones
-between "hands over" and "never" when read alone, but moves the summed area by only 39 minutes.
-Details are in [`src/assignments/week-10/README.md`](src/assignments/week-10/README.md).
+The most useful lesson came from the "what moved" list and the stability toggle. **Whether a zone
+hands over is robust, but the exact minute is not.** Across the six combinations of settings, a
+zone's handoff time varies by a median of 1.7 hours. From here on, the project reports kinds of
+zone, medians and ranges, and not single minutes.
 
-## Week 11 — The Handoff, as a story
+### Brushing (Week 10): read neighbourhoods, not zones
 
-`src/assignments/week-11` turns the Week 6, 8 and 10 prototypes into a single scroll-driven piece
-meant to be read rather than operated. It starts with one neighbourhood's day, then moves to the
-whole city at 08:00. Next is the night, where the scroll position runs the map's clock from 18:00
-to 03:00. Then come the handoff map and the Midtown caveat, where the map zooms in. It ends with a
-free-explore hour slider. Every number in the text is computed from the data when the page loads,
-and the layout works on a phone. Polishing also turned up a new catchment artifact: walk circles
-make three parks look like the subway's last strongholds at 3am. Details are in
-[`src/assignments/week-11/README.md`](src/assignments/week-11/README.md).
+![Week 10 prototype: the same map with a rectangle brushed over Midtown; the linked chart shows the 14 zones summed into one day](docs/images/project-w10.jpg)
 
-## VizHub — age by monthly income band
+The Manhattan core still couldn't be read zone by zone. So I added a **brush**. Drag a rectangle
+and every zone inside it is summed into one day. Because each catchment counts every rider exactly
+once, summing a whole neighbourhood mostly cancels out the catchment choice. Read alone, 10 of
+Midtown's 14 zones flip between "hands over" and "never" depending on the catchment. Summed, the
+area's handoff moves by only **39 minutes**, at about 02:02.
 
-`src/assignments/vizhub` ports the VizHub viz
-[Data Analysis — Project Datasets](https://vizhub.com/mgosselin2022/guh2ubtohxl6) into this
-repo. It's a strip plot of the online food delivery survey, with one dot per respondent: age along
-the x-axis, monthly income band down the y-axis. The port also fixes a label mismatch that made
-the VizHub version drop the two middle income bands (n = 274), so all 388 respondents are now
-drawn. Details are in [`src/assignments/vizhub/README.md`](src/assignments/vizhub/README.md).
+### V3 (Week 11): The Handoff, as a story
 
-## Week 12 — weekday vs weekend, crossfiltered
+![Week 11: the title of the scroll story, "The Handoff", with its opening card and East Village's day chart](docs/images/project-w11-hero.jpg)
 
-`src/assignments/week-12` answers the project's next open question: what does the weekend do
-to the handoff? It links three views. Two histograms show when zones hand over on weekdays and
-at weekends, each brushable to a time window. The map is brushable to an area and can be
-coloured by the weekend shift. A sortable table lists the zones that pass every filter. Each
-view is filtered by the others but not by itself, following the course's crossfiltering
-examples. The finding: at weekends the cars take New York earlier. 113 of 133 zones hand over
-sooner, by a median of 48 minutes, and the Bronx shifts most. Details are in
-[`src/assignments/week-12/README.md`](src/assignments/week-12/README.md).
+Every prototype so far opened on a control panel. They were tools for _me_. For Week 11 I
+treated the project as a portfolio piece and turned the prototypes into a **scroll-driven story**
+that makes one argument in six steps:
+
+1. **Day.** One neighbourhood, the East Village, handing over at 23:16 and taking it back at
+   05:23.
+2. **Morning.** The whole city at 08:00: the subway carries 153 of 170 busy zones.
+3. **Night.** The same map, but now **the scroll position is the clock**, from 18:00 to 03:00.
+   You can watch the orange spread, then stop or scroll back. This is the "cycle you watch" from
+   my original sketch, with the reader in control.
+4. **Handoff.** The handoff-hour map, with borough medians.
+5. **Midtown.** The map zooms in to Midtown and draws Week 10's brush on it. The step explains
+   why that part of the map is less certain than it looks.
+6. **Explore.** The map is handed to the reader, with an hour slider and tooltips.
+
+<p>
+  <img src="docs/images/project-w11-morning.jpg" alt="Story step: New York at 08:00, almost every zone blue" width="49%" />
+  <img src="docs/images/project-w11-night.jpg" alt="Story step: New York at midnight, the outer boroughs orange and Manhattan blue" width="49%" />
+</p>
+<p>
+  <img src="docs/images/project-w11-handoff.jpg" alt="Story step: the handoff-hour map with borough medians" width="49%" />
+  <img src="docs/images/project-w11-midtown.jpg" alt="Story step: the map zoomed to Midtown with the brushed area outlined" width="49%" />
+</p>
+
+What I learned building it:
+
+- **The prose has to be generated, not written.** Every number in the story is a template filled
+  from the data when the page loads, so rebuilding the data can't leave a sentence that no longer
+  matches its map. Two sentences I'd drafted explained _why_ things happen. The data doesn't
+  support that, so I cut them.
+- **Polishing finds bugs in the method.** Writing the 03:00 card showed that the subway's "last
+  strongholds" were Central Park, Prospect Park and Flushing Meadows. The walk circles credit
+  parks with riders from the stations around their edges. The story leaves those three out and
+  says so.
+- **A diverging scale for a question that turns on a half.** Blue for the subway, orange for cars
+  (orange has meant "the cars" since Week 6), and grey for "about even". Zones too quiet to read
+  get a hatch pattern, because grey was already taken. Both colour ramps were checked with a
+  palette validator.
+- **It has to work on a phone.** On narrow screens the map pins to the top of the screen and the
+  step that's showing switches lower down, so the text card you're reading never covers the map.
+
+### V4 (Week 12): what does the weekend do?
+
+![Week 12: the map coloured by weekend shift, mostly orange (earlier), next to weekday and weekend histograms of handoff times](docs/images/project-w12.jpg)
+
+The story covers weekdays. The obvious next question was the weekend. I built it as a
+**crossfilter** with three linked views:
+
+- Two histograms of handoff times, one for weekdays and one for weekends. Drag across either to
+  pick a time window.
+- The map. Drag across it to pick an area, and colour it by weekday handoff, weekend handoff, or
+  the shift between them.
+- A sortable table of the zones that pass every filter. Pointing at a row outlines its zone on
+  the map.
+
+Each view is filtered by the others but never by itself, so you always see what you're choosing
+from. Brush weekday handoffs to 21:00–23:00 and the weekend histogram slides left: those 51 zones
+hand over a median of 55 minutes earlier at weekends.
+
+**The finding:** at weekends the cars take New York _earlier_. 113 of 133 zones hand over sooner,
+by a median of 48 minutes. The Bronx shifts most (about 1.2 hours) and Manhattan least (about
+0.6 hours).
+
+Building it also showed a weakness in my own definition. A few zones lose the subway at dawn on
+weekends and never get it back, so their "last handoff of the day" is a morning time and their
+shift is many hours long. The page shows them rather than hiding them. The fix, counting only
+handoffs inside a night window, is first on the list for the final version.
+
+## 4. What I'd defend
+
+- **Show the assumptions, not just the answer.** The two settings that decide most of the result
+  are on the page, and the page reports what holds up under all of them.
+- **Ranges and orderings, not minutes.** "The Bronx before Manhattan" holds under every setting.
+  "Midtown Center at 00:39" doesn't.
+- **The limits go on the chart.** "What this does not say" sits under the chart and not in a
+  footnote, from V1 onwards.
+- **Accessibility is part of polish.** Histogram bars and legend chips are keyboard buttons with
+  labels. The table is a text version of every value, and the colour ramps were checked with a
+  palette validator.
+
+## 5. What it can't tell you
+
+- **Only fares are counted.** Walking, cycling, private cars and buses aren't in the data, so
+  "carries" means carries _among these modes_.
+- **The subway counts people entering, not leaving.** A neighbourhood people ride the train home
+  _to_ looks quieter than it is.
+- **Uber and Lyft don't publish passenger counts**, so they borrow the yellow cab's 1.31.
+- **One month.** Everything is June 2025.
+
+## 6. What's next, for the final version
+
+1. **A better catchment.** Walk along the street network, weight by where people live, and leave
+   out parkland. This would replace the even walk circles and the hand-picked park exclusion.
+2. **A night-window handoff definition**, compared against the current one.
+3. **Bus and Citi Bike.** The story format makes room for them: each mode can get its own step
+   instead of competing for a fourth colour on one chart.
+4. **One entry point.** Combine the story and the crossfilter into a single piece with the
+   weekend as its final chapter.
+
+---
+
+## Running it
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+scripts/build-rhythm-cube.sh 2025-06   # optional: rebuild the data (needs duckdb)
+```
+
+Built with React, TypeScript, Vite, Tailwind and modular D3 (`d3-array`, `d3-scale`, `d3-shape`,
+`d3-geo`, `d3-brush` and others). React owns the page structure and D3 draws the marks, following
+the course's coding-style guide. Every push to `main` deploys to GitHub Pages.
+
+| Project entry                                                           | What it is                                                                          | Writeup                                     |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------- |
+| [`week-06`](src/assignments/week-06)                                    | V1: one zone's day                                                                  | [README](src/assignments/week-06/README.md) |
+| [`week-08`](src/assignments/week-08)                                    | V2: the handoff map and its two assumptions                                         | [README](src/assignments/week-08/README.md) |
+| [`week-10`](src/assignments/week-10)                                    | Brushing: sum any area of zones                                                     | [README](src/assignments/week-10/README.md) |
+| [`week-11`](src/assignments/week-11)                                    | V3: the scroll story                                                                | [README](src/assignments/week-11/README.md) |
+| [`week-12`](src/assignments/week-12)                                    | V4: weekday vs weekend, crossfiltered                                               | [README](src/assignments/week-12/README.md) |
+| [`FINAL_PROJECT_EXPLORATION_1.md`](docs/FINAL_PROJECT_EXPLORATION_1.md) | The design log: questions, task analysis, validation, and what each version settled |                                             |
+
+## Other course work in this repo
+
+| Entry                             | What it is                                                                                          |
+| --------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [Week 1](src/assignments/week-01) | Six points redrawn as a constellation                                                               |
+| [Week 2](src/assignments/week-02) | Loading and summarising a real dataset in the browser ([README](src/assignments/week-02/README.md)) |
+| [Week 3](src/assignments/week-03) | Bubble scatter of age against family size                                                           |
+| [Week 4](src/assignments/week-04) | The Week 3 chart rebuilt for legibility ([README](src/assignments/week-04/README.md))               |
+| [Week 5](src/assignments/week-05) | An interactive colour legend ([README](src/assignments/week-05/README.md))                          |
+| [Week 7](src/assignments/week-07) | A recreation of Ferdio's sorted stream graph ([README](src/assignments/week-07/README.md))          |
+| [VizHub](src/assignments/vizhub)  | A strip plot ported from VizHub ([README](src/assignments/vizhub/README.md))                        |
+
+## Credits
+
+- Data: [MTA](https://data.ny.gov/d/5wq4-mkjj) and the
+  [NYC Taxi & Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
+- Course examples and coding-style guide:
+  [curran/constructing-visualizations](https://github.com/curran/constructing-visualizations).
+- Inspiration: Todd Schneider, Nathan Yau / FlowingData, The Pudding.

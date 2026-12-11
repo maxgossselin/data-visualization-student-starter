@@ -521,6 +521,10 @@ export function HandoffStory() {
                 <a href="?example=10" className="underline underline-offset-4">
                   open it
                 </a>
+                . To see what the weekend does to the handoff, open the{' '}
+                <a href="?example=12" className="underline underline-offset-4">
+                  weekday-vs-weekend crossfilter
+                </a>
                 .
               </p>
             </StepCard>
@@ -576,7 +580,11 @@ export function HandoffStory() {
             <a href="?example=10" className="underline underline-offset-4">
               brushable explorer
             </a>
-            .
+            . A fourth, the{' '}
+            <a href="?example=12" className="underline underline-offset-4">
+              weekday-vs-weekend crossfilter
+            </a>
+            , takes the question on to weekends.
           </p>
           <p className="mt-4 text-xs text-gray-500">
             Data:{' '}
