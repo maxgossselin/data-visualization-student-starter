@@ -7,12 +7,13 @@
 _At midnight on a typical weekday, cars carry 111 of New York's 170 busy taxi zones. Of the 59
 the subway still holds, 39 are in Manhattan._
 
-|                         |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Read the story**      | [The Handoff, a scroll-driven data story](https://maxgossselin.github.io/data-visualization-student-starter/?example=11&hideSidebar)                                                                                                                                                                                                                                                                                                         |
-| **Explore the weekend** | [Weekday vs weekend, crossfiltered](https://maxgossselin.github.io/data-visualization-student-starter/?example=12)                                                                                                                                                                                                                                                                                                                           |
-| **Every prototype**     | [Week 6](https://maxgossselin.github.io/data-visualization-student-starter/?example=6) → [8](https://maxgossselin.github.io/data-visualization-student-starter/?example=8) → [10](https://maxgossselin.github.io/data-visualization-student-starter/?example=10) → [11](https://maxgossselin.github.io/data-visualization-student-starter/?example=11) → [12](https://maxgossselin.github.io/data-visualization-student-starter/?example=12) |
-| **Code**                | [github.com/maxgossselin/data-visualization-student-starter](https://github.com/maxgossselin/data-visualization-student-starter)                                                                                                                                                                                                                                                                                                             |
+|                           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Read the story**        | [The Handoff, a scroll-driven data story](https://maxgossselin.github.io/data-visualization-student-starter/?example=11&hideSidebar)                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Ask your own question** | [The Handoff Lab](https://maxgossselin.github.io/data-visualization-student-starter/?example=13)                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Explore the weekend**   | [Weekday vs weekend, crossfiltered](https://maxgossselin.github.io/data-visualization-student-starter/?example=12)                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Every prototype**       | [Week 6](https://maxgossselin.github.io/data-visualization-student-starter/?example=6) → [8](https://maxgossselin.github.io/data-visualization-student-starter/?example=8) → [10](https://maxgossselin.github.io/data-visualization-student-starter/?example=10) → [11](https://maxgossselin.github.io/data-visualization-student-starter/?example=11) → [12](https://maxgossselin.github.io/data-visualization-student-starter/?example=12) → [13](https://maxgossselin.github.io/data-visualization-student-starter/?example=13) |
+| **Code**                  | [github.com/maxgossselin/data-visualization-student-starter](https://github.com/maxgossselin/data-visualization-student-starter)                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 Max Gosselin · final project for
 [Constructing Visualizations](https://github.com/curran/constructing-visualizations), fall 2026 ·
@@ -221,6 +222,28 @@ weekends and never get it back, so their "last handoff of the day" is a morning 
 shift is many hours long. The page shows them rather than hiding them. The fix, counting only
 handoffs inside a night window, is first on the list for the final version.
 
+### V5 (Week 13): the Handoff Lab
+
+![Week 13: the Handoff Lab, comparing four zones side by side at midnight](docs/images/project-w13.jpg)
+
+Every version so far answered a question I had picked. The last one hands the controls to the
+reader. The lab opens with a sentence to complete: "Colour each zone by _[who carries it]_ on
+a typical _[weekday]_ at _[00:00]_". There are five questions to choose from, including two new
+ones: how many people are moving, and Uber and Lyft's share of the cars. From there the reader
+can:
+
+- **scrub or play the clock**, which is itself a bar chart of how many zones the cars carry
+  each hour;
+- **build any place** by clicking zones, dragging an area, searching, or starting from a
+  borough or the airports, and read it as one place or zone by zone;
+- **change the method** (catchment and people per car) and see how sure the answer is across
+  all six settings;
+- **take the answer away**: every choice lives in the URL, so "Copy a link" reproduces the view
+  exactly, and the table, the place's hourly counts and the map download as CSV or SVG.
+
+The panel answers in words before it shows a chart: "Taken together on a typical weekday, these
+4 zones hand over to the cars at 23:33, and the subway takes them back at 04:09."
+
 ## 4. What I'd defend
 
 - **Show the assumptions, not just the answer.** The two settings that decide most of the result
@@ -249,8 +272,8 @@ handoffs inside a night window, is first on the list for the final version.
 2. **A night-window handoff definition**, compared against the current one.
 3. **Bus and Citi Bike.** The story format makes room for them: each mode can get its own step
    instead of competing for a fourth colour on one chart.
-4. **One entry point.** Combine the story and the crossfilter into a single piece with the
-   weekend as its final chapter.
+4. **One entry point.** Combine the story, the crossfilter and the lab into a single piece:
+   read the argument, then end in the lab with the story's place already loaded.
 
 ---
 
@@ -273,6 +296,7 @@ the course's coding-style guide. Every push to `main` deploys to GitHub Pages.
 | [`week-10`](src/assignments/week-10)                                    | Brushing: sum any area of zones                                                     | [README](src/assignments/week-10/README.md) |
 | [`week-11`](src/assignments/week-11)                                    | V3: the scroll story                                                                | [README](src/assignments/week-11/README.md) |
 | [`week-12`](src/assignments/week-12)                                    | V4: weekday vs weekend, crossfiltered                                               | [README](src/assignments/week-12/README.md) |
+| [`week-13`](src/assignments/week-13)                                    | V5: the Handoff Lab, an open explorer                                               | [README](src/assignments/week-13/README.md) |
 | [`FINAL_PROJECT_EXPLORATION_1.md`](docs/FINAL_PROJECT_EXPLORATION_1.md) | The design log: questions, task analysis, validation, and what each version settled |                                             |
 
 ## Other course work in this repo

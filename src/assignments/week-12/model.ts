@@ -109,7 +109,10 @@ export const isFiltered = (filters: Filters) =>
  * zone polygons rather than by events on the paths. Planar even-odd ray casting is
  * exact here: the outlines are in a projected, planar coordinate system.
  */
-export function zoneAt(records: ZoneRecord[], [x, y]: [number, number]) {
+export function zoneAt<T extends { geometry: Polygon | MultiPolygon }>(
+  records: T[],
+  [x, y]: [number, number],
+): T | null {
   const inRing = (ring: number[][]) => {
     let inside = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
