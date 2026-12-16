@@ -227,10 +227,10 @@ export function HandoffStory() {
           By Max Gosselin · June 2025 data from the MTA and the NYC Taxi &amp; Limousine Commission
         </p>
         <a
-          href="?example=10"
+          href="?example=13"
           className="mt-3 inline-block text-sm text-gray-500 underline underline-offset-4 hover:text-gray-900"
         >
-          Skip the story and open the explorer
+          Skip the story and open the lab
         </a>
         {error && (
           <p className="mt-6 rounded-md border border-red-200 bg-white p-4 text-sm text-red-700">
@@ -516,10 +516,10 @@ export function HandoffStory() {
             <StepCard step="explore">
               <p>Now it’s yours. Drag the clock under the map, or point at any zone to read it.</p>
               <p className="mt-3 text-sm">
-                The full explorer has every setting, weekends, and a brush for reading any area as
-                one place:{' '}
-                <a href="?example=10" className="underline underline-offset-4">
-                  open it
+                To ask your own question - any place, any hour, any setting, with the numbers to
+                take away - open the{' '}
+                <a href="?example=13" className="underline underline-offset-4">
+                  Handoff Lab
                 </a>
                 . To see what the weekend does to the handoff, open the{' '}
                 <a href="?example=12" className="underline underline-offset-4">
@@ -584,7 +584,11 @@ export function HandoffStory() {
             <a href="?example=12" className="underline underline-offset-4">
               weekday-vs-weekend crossfilter
             </a>
-            , takes the question on to weekends.
+            , takes the question on to weekends, and the{' '}
+            <a href="?example=13" className="underline underline-offset-4">
+              Handoff Lab
+            </a>{' '}
+            hands every control to the reader.
           </p>
           <p className="mt-4 text-xs text-gray-500">
             Data:{' '}

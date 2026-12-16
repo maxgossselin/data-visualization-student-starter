@@ -10,14 +10,13 @@ the subway still holds, 39 are in Manhattan._
 |                           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Read the story**        | [The Handoff, a scroll-driven data story](https://maxgossselin.github.io/data-visualization-student-starter/?example=11&hideSidebar)                                                                                                                                                                                                                                                                                                                                                                                               |
-| **Ask your own question** | [The Handoff Lab](https://maxgossselin.github.io/data-visualization-student-starter/?example=13)                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Ask your own question** | [The Handoff Lab, an open explorer](https://maxgossselin.github.io/data-visualization-student-starter/?example=13&hideSidebar)                                                                                                                                                                                                                                                                                                                                                                                                     |
 | **Explore the weekend**   | [Weekday vs weekend, crossfiltered](https://maxgossselin.github.io/data-visualization-student-starter/?example=12)                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | **Every prototype**       | [Week 6](https://maxgossselin.github.io/data-visualization-student-starter/?example=6) → [8](https://maxgossselin.github.io/data-visualization-student-starter/?example=8) → [10](https://maxgossselin.github.io/data-visualization-student-starter/?example=10) → [11](https://maxgossselin.github.io/data-visualization-student-starter/?example=11) → [12](https://maxgossselin.github.io/data-visualization-student-starter/?example=12) → [13](https://maxgossselin.github.io/data-visualization-student-starter/?example=13) |
 | **Code**                  | [github.com/maxgossselin/data-visualization-student-starter](https://github.com/maxgossselin/data-visualization-student-starter)                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 Max Gosselin · final project for
-[Constructing Visualizations](https://github.com/curran/constructing-visualizations), fall 2026 ·
-draft writeup
+[Constructing Visualizations](https://github.com/curran/constructing-visualizations), fall 2026
 
 ---
 
@@ -30,6 +29,8 @@ draft writeup
 - **At weekends the cars take over earlier.** 113 of the 133 zones that hand over on both kinds of
   day do it sooner at weekends, by a median of 48 minutes. The Bronx moves most and Manhattan least,
   and the borough order doesn't change.
+- **It landed as three pieces:** a scroll story that makes the argument, a crossfilter for the
+  weekend, and a lab where readers ask their own questions and take the numbers away.
 - **The hard part was being honest about the method.** Two hidden assumptions decided most of the
   answer: which zone a subway rider "belongs" to, and how many people a car trip carries. The
   project became as much about exposing those assumptions as about the map.
@@ -220,7 +221,7 @@ by a median of 48 minutes. The Bronx shifts most (about 1.2 hours) and Manhattan
 Building it also showed a weakness in my own definition. A few zones lose the subway at dawn on
 weekends and never get it back, so their "last handoff of the day" is a morning time and their
 shift is many hours long. The page shows them rather than hiding them. The fix, counting only
-handoffs inside a night window, is first on the list for the final version.
+handoffs inside a night window, is the second item under [What's next](#7-whats-next).
 
 ### V5 (Week 13): the Handoff Lab
 
@@ -244,7 +245,22 @@ can:
 The panel answers in words before it shows a chart: "Taken together on a typical weekday, these
 4 zones hand over to the cars at 23:33, and the subway takes them back at 04:09."
 
-## 4. What I'd defend
+## 4. Where it landed
+
+Five versions in, the project is three pieces that share one dataset, one definition and one
+colour language. Each answers a different kind of reader:
+
+| If you want to…                                  | Open                                                                                                         |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| be walked through what happens, step by step     | [The story](https://maxgossselin.github.io/data-visualization-student-starter/?example=11&hideSidebar)       |
+| see what the weekend changes                     | [The crossfilter](https://maxgossselin.github.io/data-visualization-student-starter/?example=12&hideSidebar) |
+| check your own neighbourhood, or test my numbers | [The lab](https://maxgossselin.github.io/data-visualization-student-starter/?example=13&hideSidebar)         |
+
+The story ends by handing the reader over to the lab, and the lab links back to the story. The
+biggest change between V1 and V5 isn't visual. V1 gave one answer per zone, to the minute. V5
+gives a range, says which method settings produced it, and lets the reader change them.
+
+## 5. What I'd defend
 
 - **Show the assumptions, not just the answer.** The two settings that decide most of the result
   are on the page, and the page reports what holds up under all of them.
@@ -253,10 +269,11 @@ The panel answers in words before it shows a chart: "Taken together on a typical
 - **The limits go on the chart.** "What this does not say" sits under the chart and not in a
   footnote, from V1 onwards.
 - **Accessibility is part of polish.** Histogram bars and legend chips are keyboard buttons with
-  labels. The table is a text version of every value, and the colour ramps were checked with a
-  palette validator.
+  labels, the lab's clock is a real range input, and its zone search is a proper combobox. Every
+  page has a table version of its values, and every colour ramp was checked with a palette
+  validator.
 
-## 5. What it can't tell you
+## 6. What it can't tell you
 
 - **Only fares are counted.** Walking, cycling, private cars and buses aren't in the data, so
   "carries" means carries _among these modes_.
@@ -265,15 +282,15 @@ The panel answers in words before it shows a chart: "Taken together on a typical
 - **Uber and Lyft don't publish passenger counts**, so they borrow the yellow cab's 1.31.
 - **One month.** Everything is June 2025.
 
-## 6. What's next, for the final version
+## 7. What's next
 
 1. **A better catchment.** Walk along the street network, weight by where people live, and leave
    out parkland. This would replace the even walk circles and the hand-picked park exclusion.
 2. **A night-window handoff definition**, compared against the current one.
 3. **Bus and Citi Bike.** The story format makes room for them: each mode can get its own step
    instead of competing for a fourth colour on one chart.
-4. **One entry point.** Combine the story, the crossfilter and the lab into a single piece:
-   read the argument, then end in the lab with the story's place already loaded.
+4. **One page.** Merge the story, the crossfilter and the lab into a single piece, so the story
+   ends with its place already loaded in the lab.
 
 ---
 
